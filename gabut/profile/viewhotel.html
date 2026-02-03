@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Ticket | UMB Air</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- html2canvas untuk download ticket -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+:root{
+  --blue:#2563eb;
+  --blue-soft:#eef4ff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f6f9ff;
+  display:flex;
+  justify-content:center;
+  padding:40px 16px;
+}
+
+/* PAGE */
+.ticket-page{
+  max-width:520px;
+  width:100%;
+}
+
+/* TICKET CARD */
+.ticket-card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+  position:relative;
+}
+
+/* HEADER */
+.ticket-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.ticket-title{
+  font-size:20px;
+  font-weight:700;
+  color:var(--blue);
+}
+.ticket-status{
+  background:#e7f8ee;
+  color:#16a34a;
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:600;
+}
+
+/* HOTEL INFO */
+.hotel-name{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.hotel-location{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+
+/* INFO GRID */
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:18px;
+}
+.info-item{
+  font-size:13px;
+}
+.info-item span{
+  display:block;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.info-item strong{
+  font-weight:600;
+}
+
+/* DIVIDER */
+.divider{
+  border-top:1px dashed var(--border);
+  margin:18px 0;
+}
+
+/* BOOKING DETAIL */
+.booking-detail{
+  font-size:13px;
+}
+.booking-detail p{
+  margin-bottom:6px;
+}
+
+/* TOTAL */
+.total{
+  margin-top:14px;
+  font-size:16px;
+  font-weight:700;
+  color:var(--blue);
+}
+
+/* ACTION */
+.ticket-action{
+  margin-top:24px;
+  display:flex;
+  gap:10px;
+}
+.btn-primary{
+  flex:1;
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn-secondary{
+  flex:1;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--blue);
+  padding:12px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* FOOTER NOTE */
+.ticket-note{
+  margin-top:16px;
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ticket-page">
+
+  <!-- TICKET -->
+  <div class="ticket-card" id="hotelTicket">
+
+    <div class="ticket-header">
+      <div class="ticket-title">Hotel Booking Ticket</div>
+      <div class="ticket-status">Completed</div>
+    </div>
+
+    <div class="hotel-name">CONJOO Hotel Airport</div>
+    <div class="hotel-location">
+      Tangerang · Dekat Bandara Soekarno Hatta
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <span>Check-in</span>
+        <strong>10 Feb 2026</strong>
+      </div>
+      <div class="info-item">
+        <span>Check-out</span>
+        <strong>12 Feb 2026</strong>
+      </div>
+      <div class="info-item">
+        <span>Jumlah Tamu</span>
+        <strong>2 Orang</strong>
+      </div>
+      <div class="info-item">
+        <span>Tipe Kamar</span>
+        <strong>Deluxe Room</strong>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="booking-detail">
+      <p><strong>Booking ID:</strong> HTL-UMB-359590</p>
+      <p><strong>Nama Tamu:</strong> Ahmad Rizky</p>
+      <p><strong>Email:</strong> ahmad@email.com</p>
+    </div>
+
+    <div class="total">
+      Total Pembayaran: Rp 1.250.000
+    </div>
+
+  </div>
+
+  <!-- ACTION -->
+  <div class="ticket-action">
+    <button class="btn-primary" onclick="downloadTicket()">
+      Unduh Tiket
+    </button>
+
+  <button class="btn-secondary" onclick="history.back()">
+  Tutup
+</button>
+
+
+</div>
+
+<script>
+function downloadTicket(){
+  const ticket = document.getElementById('hotelTicket');
+  html2canvas(ticket,{scale:2}).then(canvas=>{
+    const link = document.createElement('a');
+    link.download = 'hotel-ticket-UMB-Air.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>

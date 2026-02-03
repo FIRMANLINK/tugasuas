@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Check-in & Payment | UMB Air</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#4da3ff;
+  --blue-soft:#eaf4ff;
+  --white:#ffffff;
+  --text:#0f172a;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(#f8fbff,#ffffff);
+  color:var(--text);
+}
+
+/* ================= NAVBAR ================= */
+.air-navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  transition:.3s ease;
+}
+.air-navbar.scrolled{
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+  box-shadow:0 6px 20px rgba(0,0,0,.06);
+}
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.nav-logo{
+  font-size:22px;
+  font-weight:700;
+  color:var(--blue);
+}
+.nav-menu{
+  display:flex;
+  gap:28px;
+}
+.nav-link{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+.nav-link:hover{color:var(--blue);}
+.nav-auth{display:flex;gap:10px;}
+.btn-login{
+  background:transparent;
+  border:1.5px solid var(--blue);
+  color:var(--blue);
+  padding:8px 16px;
+  border-radius:8px;
+}
+.btn-register{
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:8px;
+}
+.nav-toggle{display:none}
+
+/* ================= PAGE ================= */
+.page-container{
+  max-width:1100px;
+  margin:120px auto 80px;
+  padding:0 16px;
+}
+
+/* CARD */
+.hotel-wrapper{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
+.hotel-cover img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+.hotel-content{padding:32px}
+
+/* HEADER */
+.hotel-title{font-size:26px;font-weight:700}
+.hotel-location{font-size:14px;color:var(--muted);margin-top:4px}
+.hotel-rating{font-size:14px;color:#f59e0b;margin-top:6px}
+.hotel-price{margin-top:10px}
+.hotel-price span{color:var(--blue);font-weight:700}
+
+/* DESC */
+.hotel-desc{
+  font-size:14px;
+  line-height:1.8;
+  margin:22px 0 28px;
+  color:#374151;
+}
+
+/* SPEC */
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:32px;
+}
+.spec-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  background:#fafcff;
+  text-align:center;
+  font-size:14px;
+}
+
+/* SECTION */
+.section-title{
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+/* CHECKIN */
+.checkin-box{
+  background:var(--blue-soft);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:28px;
+}
+.checkin-box label{font-size:13px;font-weight:500}
+
+/* PAYMENT */
+.payment-box{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+}
+.pay-method{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+  cursor:pointer;
+  background:#fff;
+  transition:.25s;
+}
+.pay-method:hover{
+  border-color:var(--blue);
+  background:var(--blue-soft);
+}
+.pay-method.active{
+  border-color:var(--blue);
+  background:var(--blue-soft);
+  box-shadow:0 6px 16px rgba(13,110,253,.15);
+}
+.pay-method input{pointer-events:none}
+.pay-title{font-size:15px;font-weight:600}
+.pay-desc{font-size:13px;color:var(--muted)}
+
+/* SUMMARY */
+.summary-box{
+  background:#f9fbff;
+  border-radius:16px;
+  padding:20px;
+}
+.summary-box p{font-size:14px;margin-bottom:6px}
+.summary-box .total{
+  font-size:16px;
+  font-weight:700;
+  color:var(--blue);
+}
+
+/* MAP */
+.map-box iframe{
+  width:100%;
+  height:240px;
+  border:none;
+  border-radius:16px;
+}
+
+/* BUTTON */
+.btn-primary{
+  background:var(--blue);
+  border:none;
+  border-radius:12px;
+  padding:12px;
+}
+
+/* MODAL */
+.success-icon{
+  font-size:48px;
+  color:#22c55e;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hotel-cover img{height:220px}
+  .spec-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="air-navbar">
+  <div class="nav-container">
+    <div class="nav-logo">AirBlue</div>
+    <nav class="nav-menu">
+      <a href="/home page/index.html" class="nav-link">Home</a>
+      <a href="/home page/index.html#flight-section" class="nav-link">Flight</a>
+      <a href="/home page/index.html#hotel-section" class="nav-link">Hotel</a>
+      <a href="#" class="nav-link">Promo</a>
+      <a href="/profile/history.html" class="nav-link">Orders</a>
+    </nav>
+    <div class="nav-auth">
+      <button class="btn-login">Login</button>
+      <button class="btn-register">Register</button>
+    </div>
+  </div>
+</header>
+
+<div class="page-container">
+<div class="hotel-wrapper">
+
+  <div class="hotel-cover">
+    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+  </div>
+
+  <div class="hotel-content">
+  <div class="row g-4">
+
+    <div class="col-md-8">
+      <div class="hotel-title">CONJOO Hotel Airport</div>
+      <div class="hotel-location">Tangerang · Dekat Bandara Soekarno Hatta</div>
+      <div class="hotel-rating">★★★★☆ 4.5</div>
+      <div class="hotel-price">Mulai dari <span>Rp 359.590</span> / malam</div>
+
+      <div class="hotel-desc">
+        Hotel modern dekat bandara dengan fasilitas lengkap dan pelayanan profesional.
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">Wi-Fi Gratis</div>
+        <div class="spec-item">AC & TV</div>
+        <div class="spec-item">Resepsionis 24 Jam</div>
+        <div class="spec-item">Restoran</div>
+        <div class="spec-item">Airport Shuttle</div>
+        <div class="spec-item">Keamanan 24 Jam</div>
+      </div>
+
+      <div class="checkin-box">
+        <div class="section-title">Detail Check-in</div>
+        <div class="row g-3">
+          <div class="col-md-6"><label>Nama Lengkap</label><input class="form-control"></div>
+          <div class="col-md-6"><label>Email</label><input class="form-control"></div>
+          <div class="col-md-4"><label>Check-in</label><input type="date" class="form-control"></div>
+          <div class="col-md-4"><label>Check-out</label><input type="date" class="form-control"></div>
+          <div class="col-md-4"><label>Jumlah Tamu</label>
+            <select class="form-select"><option>1</option><option>2</option><option>3</option></select>
+          </div>
+          <div class="col-md-6"><label>Tipe Kamar</label>
+            <select class="form-select"><option>Standard</option><option>Deluxe</option><option>Suite</option></select>
+          </div>
+          <div class="col-md-6"><label>Tipe Tempat Tidur</label>
+            <select class="form-select"><option>Queen</option><option>King</option><option>Twin</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-box">
+        <div class="section-title">Metode Pembayaran</div>
+
+        <div class="pay-method active" onclick="selectPayment(this)">
+          <input type="radio" name="payment" checked hidden>
+          <div class="pay-title">Transfer Bank</div>
+          <div class="pay-desc">BCA, BRI, Mandiri, BNI</div>
+        </div>
+
+        <div class="pay-method" onclick="selectPayment(this)">
+          <input type="radio" name="payment" hidden>
+          <div class="pay-title">Kartu Kredit / Debit</div>
+          <div class="pay-desc">Visa & MasterCard</div>
+        </div>
+
+        <div class="pay-method" onclick="selectPayment(this)">
+          <input type="radio" name="payment" hidden>
+          <div class="pay-title">Dompet Digital</div>
+          <div class="pay-desc">OVO, DANA, GoPay</div>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-3" onclick="showSuccess()">
+          Konfirmasi Pembayaran
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="summary-box mb-4">
+        <div class="section-title">Ringkasan Booking</div>
+        <p>Hotel: CONJOO Airport</p>
+        <p>Durasi: 1 Malam</p>
+        <p>Kamar: 1</p>
+        <hr>
+        <div class="total">Rp 359.590</div>
+      </div>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps?q=Conjoo+Hotel+Airport&output=embed"></iframe>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="successModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4 text-center">
+      <div class="success-icon">✔</div>
+      <h4 class="fw-bold mt-2">Pembayaran Berhasil</h4>
+      <p class="text-muted">Booking hotel Anda telah dikonfirmasi</p>
+      <p><b>Booking ID:</b> HTL-UMB-359590</p>
+      <a href="/profile/history.html" class="btn btn-primary w-100 mt-3">
+        Lihat Riwayat Booking
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* NAVBAR SCROLL */
+const navbar=document.querySelector('.air-navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>20));
+
+/* PAYMENT SELECT (FIX) */
+function selectPayment(el){
+  document.querySelectorAll('.pay-method').forEach(item=>{
+    item.classList.remove('active');
+    item.querySelector('input').checked=false;
+  });
+  el.classList.add('active');
+  el.querySelector('input').checked=true;
+}
+
+/* SUCCESS MODAL */
+function showSuccess(){
+  new bootstrap.Modal(document.getElementById('successModal')).show();
+}
+</script>
+
+</body>
+</html>

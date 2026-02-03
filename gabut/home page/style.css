@@ -1,0 +1,924 @@
+:root {
+  --blue: #4da3ff;
+  --blue-soft: #eaf4ff;
+  --white: #ffffff;
+  --text: #0f172a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 200vh;
+  background: linear-gradient(#f8fbff, #ffffff);
+}
+
+/* ====================== NAVBAR UTAMA ========================= */
+.air-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.4s ease;
+}
+
+.air-navbar.scrolled {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.nav-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* MENU */
+.nav-menu {
+  position: relative;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  padding: 4px 0;
+  transition: color 0.3s;
+}
+
+.nav-menu a {
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--blue);
+}
+
+/* INDICATOR */
+.nav-indicator {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--blue);
+  border-radius: 99px;
+  transition: all 0.35s ease;
+}
+
+/* AUTH */
+.nav-auth {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-auth .btn-login:hover {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.btn-login {
+  background: transparent;
+  border: 1.5px solid var(--blue);
+  color: var(--blue);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-register {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* HAMBURGER */
+.nav-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: white;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: none;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-auth {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-indicator {
+    display: none;
+  }
+}
+
+
+
+
+/* ==================================== INI BAGIAN SLIDE UNTUK MELIHAT BANNER NGESLIDE ====================================== */
+#home {
+  margin-top: 90px;
+}
+
+#hero {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  overflow: hidden;
+}
+
+/* SLIDES */
+#slides {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s ease, transform 1.2s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* OVERLAY CONTENT */
+#hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.35)
+  );
+  color: white;
+  padding: 20px;
+}
+
+#hero-content h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+}
+
+#hero-content h1 span {
+  color: #4da3ff;
+}
+
+#hero-content p {
+  margin-top: 12px;
+  font-size: clamp(14px, 2vw, 18px);
+  opacity: 0.9;
+}
+
+/* DOTS */
+#hero-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+#hero-dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#hero-dots .dot.active {
+  width: 26px;
+  border-radius: 20px;
+  background: #4da3ff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #hero {
+    height: 65vh;
+  }
+}
+
+
+
+
+
+
+
+
+/* ================= SEARCH AREA UNTUK MENENTUKAN PENERBANGAN ================= */
+.umb-search-section {
+  background: linear-gradient(135deg, --blue, --blue);
+  padding: 60px 20px;
+}
+
+.umb-search-box {
+  max-width: 1150px;
+  margin: auto;
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+.umb-search-top {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 16px;
+}
+
+/* FORM */
+.umb-search-form {
+  display: grid;
+  grid-template-columns: 1.3fr auto 1.3fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.umb-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.umb-field label {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.umb-field input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.umb-swap {
+  font-size: 20px;
+  color: var(--blue);
+  cursor: pointer;
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.umb-search-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* DATE INPUT CLEAN */
+.umb-field input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+
+.umb-city-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.umb-city-box {
+  background: #fff;
+  width: 92%;
+  max-width: 520px;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.umb-city-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.umb-city-header h4 {
+  margin: 0;
+}
+
+.umb-close {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.umb-city-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.umb-city-list button {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.umb-city-list button:hover {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+
+@media(max-width: 900px){
+  .umb-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .umb-swap {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+/* ================= CARD REKOMENDASI PENERBANGAN ================= */
+.umb-recommend-section{
+  padding: 40px 0;
+  background: var(--bg);
+}
+
+.umb-section-title{
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 24px;
+}
+
+/* GRID */
+.umb-card-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* CARD */
+.umb-flight-card-mini{
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+    box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.umb-flight-card-mini:hover{
+  transform: translateY(-4px);
+}
+
+/* IMAGE */
+.umb-flight-card-mini img{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* BODY */
+.umb-card-body{
+  padding: 14px;
+}
+
+.umb-card-body small{
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.umb-card-body h6{
+  margin: 6px 0;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.umb-card-body span{
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.umb-card-body strong{
+  color: var(--brand);
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+  .umb-card-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 576px){
+  .umb-card-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* LINK WRAPPER CARD */
+.umb-card-link{
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+
+.umb-search-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d6efd;
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.umb-search-btn:hover{
+  background: #0a58ca;
+}
+
+
+
+.nav-auth a {
+  text-decoration: none;
+}
+
+
+
+/* ================= IKLAN SLIDER DI ATAS CARD PENERBANGAN ================= */
+.umb-ads-section{
+  padding: 40px 0;
+  background: var(--bg);
+}
+
+.umb-ads-title{
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-main);
+}
+
+/* SLIDER WRAPPER */
+.umb-ads-slider{
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+/* TRACK */
+.umb-ads-track{
+  display: flex;
+  transition: transform .6s ease;
+}
+
+/* ITEM */
+.umb-ads-item{
+  min-width: 50%;
+  padding: 0 10px;
+}
+
+.umb-ads-item img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+/* BUTTON */
+.umb-ads-btn{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--white);
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  font-size: 24px;
+  z-index: 5;
+}
+
+.umb-ads-btn.prev{ left: 10px; }
+.umb-ads-btn.next{ right: 10px; }
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+  .umb-ads-item{
+    min-width: 100%;
+  }
+
+  .umb-ads-item img{
+    height: 200px;
+  }
+}
+
+@media(max-width: 576px){
+  .umb-ads-item img{
+    height: 180px;
+  }
+}
+
+
+
+
+
+
+
+
+/* ================= HOTEL SECTION ================= */
+
+.umb-hotel-section{
+  padding: 60px 0;
+  background: #ffffff;
+}
+
+.hotel-link{
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.umb-hotel-title{
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* TABS */
+.umb-hotel-tabs{
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.umb-hotel-tabs label{
+  border: 1px solid #dbeafe;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+#jakarta:checked ~ .umb-hotel-tabs label[for="jakarta"],
+#kuala:checked ~ .umb-hotel-tabs label[for="kuala"],
+#bandung:checked ~ .umb-hotel-tabs label[for="bandung"],
+#singapore:checked ~ .umb-hotel-tabs label[for="singapore"],
+#medan:checked ~ .umb-hotel-tabs label[for="medan"],
+#jogja:checked ~ .umb-hotel-tabs label[for="jogja"]{
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* CONTENT */
+.umb-hotel-content .hotel-list{
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+#jakarta:checked ~ .umb-hotel-content .jakarta,
+#kuala:checked ~ .umb-hotel-content .kuala,
+#bandung:checked ~ .umb-hotel-content .bandung{
+  display: grid;
+}
+
+/* CARD */
+.hotel-card{
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(37,99,235,.08);
+  overflow: hidden;
+}
+
+.hotel-card img{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.hotel-card h6{
+  padding: 12px 14px 4px;
+  font-size: 15px;
+}
+
+.stars{
+  padding: 0 14px;
+  color: #f59e0b;
+}
+
+.hotel-card p{
+  padding: 6px 14px 16px;
+  font-size: 14px;
+}
+
+.hotel-card strong{
+  color: #2563eb;
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+  .umb-hotel-content .hotel-list{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 576px){
+  .umb-hotel-content .hotel-list{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= WHY UMB AIR ================= */
+.umb-why-section{
+  padding: 70px 0;
+  background: #f8fbff;
+}
+
+.umb-why-title{
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: #0f172a;
+}
+
+/* GRID */
+.umb-why-grid{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+/* CARD */
+.umb-why-card{
+  padding: 24px 16px;
+}
+
+.umb-why-card h6{
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.umb-why-card p{
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ICON */
+.umb-why-icon{
+  width: 64px;
+  height: 64px;
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4da3ff, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(37,99,235,.25);
+}
+
+/* RESPONSIVE */
+@media(max-width: 1200px){
+  .umb-why-grid{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 768px){
+  .umb-why-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 480px){
+  .umb-why-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= FOOTER ================= */
+.umb-footer{
+  background: #0b1f44;
+  color: #c7d2fe;
+  padding: 60px 0 30px;
+}
+
+.umb-footer-grid{
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* BRAND */
+.umb-footer-logo{
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.umb-footer-desc{
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c7d2fe;
+}
+
+/* COLUMN */
+.umb-footer-col h6{
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.umb-footer-col ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.umb-footer-col ul li{
+  margin-bottom: 10px;
+}
+
+.umb-footer-col ul li a{
+  color: #c7d2fe;
+  font-size: 13px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.umb-footer-col ul li a:hover{
+  color: #ffffff;
+}
+
+/* BOTTOM */
+.umb-footer-bottom{
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.umb-footer-bottom p{
+  font-size: 13px;
+  color: #c7d2fe;
+}
+
+/* SOCIAL */
+.umb-footer-social{
+  display: flex;
+  gap: 16px;
+}
+
+.umb-footer-social a{
+  font-size: 13px;
+  color: #c7d2fe;
+  text-decoration: none;
+}
+
+.umb-footer-social a:hover{
+  color: #ffffff;
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+  .umb-footer-grid{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 576px){
+  .umb-footer-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .umb-footer-bottom{
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+
+
+

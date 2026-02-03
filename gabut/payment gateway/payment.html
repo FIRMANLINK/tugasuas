@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Gateway</title>
+  <link rel="stylesheet" href="payment.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<style>
+    * {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f0f6ff;
+  margin: 0;
+  padding: 0;
+}
+
+.pg-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.pg-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pg-header h2 {
+  margin: 0;
+  color: #0d6efd;
+}
+
+.pg-header p {
+  color: #555;
+}
+
+.pg-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.pg-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.pg-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #0d6efd;
+}
+
+.pg-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.pg-total {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 10px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+}
+
+.pg-method {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pg-method:hover {
+  border-color: #0d6efd;
+  background: #f5f9ff;
+}
+
+.pg-method input {
+  accent-color: #0d6efd;
+}
+
+.pg-method p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.pg-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pg-btn:hover {
+  background: #0b5ed7;
+}
+
+
+
+
+
+
+
+
+
+
+
+.success-icon{
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+</style>
+<body>
+
+<div class="pg-container">
+
+  <!-- HEADER -->
+  <div class="pg-header">
+    <h2>Checkout Pembayaran</h2>
+    <p>Silakan selesaikan pembayaran Anda</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="pg-content">
+
+    <!-- RINGKASAN PESANAN -->
+    <div class="pg-card">
+      <h3>Ringkasan Pesanan</h3>
+      <div class="pg-item">
+        <span>Ticket Penerbangan UMB Air</span>
+        <span>jakarta - Solo</span>
+      </div>
+      <div class="pg-item">
+        <span>Jumlah</span>
+        <span>1</span>
+      </div>
+      <div class="pg-item">
+        <span>Harga</span>
+        <span>Rp 679.000</span>
+      </div>
+      <div class="pg-total">
+        <span>Total</span>
+        <strong>Rp 679.000</strong>
+      </div>
+    </div>
+
+
+
+    <!-- METODE PEMBAYARAN -->
+    <div class="pg-card">
+      <h3>Pilih Metode Pembayaran</h3>
+
+      <label class="pg-method">
+        <input type="radio" name="payment" checked>
+        <div>
+          <strong>Transfer Bank</strong>
+          <p>BCA, BRI, Mandiri, BNI</p>
+        </div>
+      </label>
+
+      <label class="pg-method">
+        <input type="radio" name="payment">
+        <div>
+          <strong>E-Wallet</strong>
+          <p>DANA, OVO, GoPay</p>
+        </div>
+      </label>
+
+      <label class="pg-method">
+        <input type="radio" name="payment">
+        <div>
+          <strong>QRIS</strong>
+          <p>Scan QR untuk bayar</p>
+        </div>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- BUTTON -->
+  <button 
+  class="pg-btn"
+  data-bs-toggle="modal"
+  data-bs-target="#paymentSuccessModal">
+  Konfirmasi Pembayaran
+</button>
+
+
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center">
+
+      <div class="modal-body p-4">
+        <div class="mb-3">
+          <div class="success-icon">✓</div>
+        </div>
+
+        <h5 class="mb-2">Pembayaran Berhasil</h5>
+        <p class="text-muted">
+          Terima kasih, pembayaran Anda telah berhasil diproses.
+        </p>
+
+      <a 
+  href="/profile/history.html" 
+  class="btn btn-primary mt-3 px-4">
+  Selesai
+</a>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

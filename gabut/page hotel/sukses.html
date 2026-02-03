@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Check-in & Payment | UMB Air</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#2563eb;
+  --blue-soft:#eef4ff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+}
+
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  margin:0;
+  background:#f6f9ff;
+  color:var(--text);
+}
+
+/* NAVBAR */
+.air-navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  transition:.3s;
+}
+.air-navbar.scrolled{
+  background:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.nav-logo{font-size:22px;font-weight:700;color:var(--blue)}
+.nav-menu{display:flex;gap:28px}
+.nav-link{text-decoration:none;color:#333;font-weight:500}
+.nav-link:hover{color:var(--blue)}
+
+/* PAGE */
+.page-container{
+  max-width:1100px;
+  margin:120px auto 80px;
+  padding:0 16px;
+}
+
+/* HOTEL CARD */
+.hotel-wrapper{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
+.hotel-cover img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+.hotel-content{padding:32px}
+
+/* INFO */
+.hotel-title{font-size:26px;font-weight:700}
+.hotel-location{font-size:14px;color:var(--muted)}
+.hotel-rating{color:#f59e0b;margin-top:6px}
+.hotel-price{margin-top:8px}
+.hotel-price span{color:var(--blue);font-weight:700}
+
+/* DESC */
+.hotel-desc{margin:20px 0;color:#374151;line-height:1.7}
+
+/* SPEC */
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:28px;
+}
+.spec-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  background:#fafcff;
+  text-align:center;
+}
+
+/* CHECKIN */
+.checkin-box{
+  background:var(--blue-soft);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:28px;
+}
+.section-title{
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+/* PAYMENT */
+.payment-box{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+}
+.pay-method{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+  cursor:pointer;
+  transition:.25s;
+}
+.pay-method:hover{
+  background:var(--blue-soft);
+  border-color:var(--blue);
+}
+.pay-method.active{
+  background:var(--blue-soft);
+  border-color:var(--blue);
+  box-shadow:0 6px 16px rgba(37,99,235,.2);
+}
+.pay-method input{pointer-events:none}
+.pay-title{font-weight:600}
+.pay-desc{font-size:13px;color:var(--muted)}
+
+/* SUMMARY */
+.summary-box{
+  background:#f9fbff;
+  border-radius:16px;
+  padding:20px;
+}
+.summary-box .total{
+  font-size:16px;
+  font-weight:700;
+  color:var(--blue);
+}
+
+/* MAP */
+.map-box iframe{
+  width:100%;
+  height:240px;
+  border:none;
+  border-radius:16px;
+}
+
+/* BUTTON */
+.btn-primary{
+  background:var(--blue);
+  border:none;
+  border-radius:12px;
+  padding:12px;
+}
+
+/* SUCCESS POPUP */
+.umb-success-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.umb-success-card{
+  background:#fff;
+  max-width:420px;
+  width:100%;
+  border-radius:20px;
+  padding:32px;
+  text-align:center;
+}
+.umb-success-icon{
+  width:56px;height:56px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  background:var(--blue-soft);
+  color:var(--blue);
+  font-size:28px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.umb-btn-primary,.umb-btn-secondary{
+  display:block;
+  padding:12px;
+  border-radius:12px;
+  text-decoration:none;
+  margin-top:10px;
+}
+.umb-btn-primary{background:var(--blue);color:#fff}
+.umb-btn-secondary{border:1px solid var(--border);color:var(--blue)}
+
+@media(max-width:768px){
+  .hotel-cover img{height:220px}
+  .spec-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="air-navbar">
+  <div class="nav-container">
+    <div class="nav-logo">UMB Air</div>
+    <nav class="nav-menu">
+      <a href="#" class="nav-link">Home</a>
+      <a href="#" class="nav-link">Flight</a>
+      <a href="#" class="nav-link">Hotel</a>
+      <a href="#" class="nav-link">Orders</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-container">
+<div class="hotel-wrapper">
+
+<div class="hotel-cover">
+  <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+</div>
+
+<div class="hotel-content">
+<div class="row g-4">
+
+<div class="col-md-8">
+  <div class="hotel-title">CONJOO Hotel Airport</div>
+  <div class="hotel-location">Tangerang · Dekat Bandara Soekarno Hatta</div>
+  <div class="hotel-rating">★★★★☆ 4.5</div>
+  <div class="hotel-price">Mulai dari <span>Rp 359.590</span> / malam</div>
+
+  <div class="hotel-desc">
+    Hotel modern dengan lokasi strategis dekat bandara, cocok untuk transit dan perjalanan bisnis dengan pelayanan profesional.
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-item">Wi-Fi Gratis</div>
+    <div class="spec-item">AC & TV</div>
+    <div class="spec-item">Resepsionis 24 Jam</div>
+    <div class="spec-item">Restoran</div>
+    <div class="spec-item">Airport Shuttle</div>
+    <div class="spec-item">Keamanan 24 Jam</div>
+  </div>
+
+  <div class="checkin-box">
+    <div class="section-title">Detail Check-in</div>
+    <div class="row g-3">
+      <div class="col-md-6"><input class="form-control" placeholder="Nama Lengkap"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Email"></div>
+      <div class="col-md-4"><input type="date" class="form-control"></div>
+      <div class="col-md-4"><input type="date" class="form-control"></div>
+      <div class="col-md-4">
+        <select class="form-select"><option>1 Tamu</option><option>2 Tamu</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="payment-box">
+    <div class="section-title">Metode Pembayaran</div>
+
+    <div class="pay-method active" onclick="selectPayment(this)">
+      <input type="radio" name="payment" checked hidden>
+      <div class="pay-title">Transfer Bank</div>
+      <div class="pay-desc">BCA, BRI, Mandiri, BNI</div>
+    </div>
+
+    <div class="pay-method" onclick="selectPayment(this)">
+      <input type="radio" name="payment" hidden>
+      <div class="pay-title">Kartu Kredit / Debit</div>
+      <div class="pay-desc">Visa & MasterCard</div>
+    </div>
+
+    <div class="pay-method" onclick="selectPayment(this)">
+      <input type="radio" name="payment" hidden>
+      <div class="pay-title">Dompet Digital</div>
+      <div class="pay-desc">OVO, GoPay, DANA</div>
+    </div>
+
+    <button class="btn btn-primary w-100 mt-3" onclick="showSuccess()">Konfirmasi Pembayaran</button>
+  </div>
+</div>
+
+<div class="col-md-4">
+  <div class="summary-box mb-4">
+    <div class="section-title">Ringkasan Booking</div>
+    <p>Hotel: CONJOO Airport</p>
+    <p>Durasi: 1 Malam</p>
+    <hr>
+    <div class="total">Rp 359.590</div>
+  </div>
+
+  <div class="map-box">
+    <iframe src="https://www.google.com/maps?q=Conjoo+Hotel+Airport&output=embed"></iframe>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="umb-success-overlay" id="successPopup">
+  <div class="umb-success-card">
+    <div class="umb-success-icon">✓</div>
+    <h3>Pembayaran Berhasil</h3>
+    <p class="text-muted">Booking hotel Anda telah berhasil diproses.</p>
+    <hr>
+    <p><b>Hotel:</b> UMB Hotel Bandung</p>
+    <p><b>Check-in:</b> 10 Feb 2026</p>
+    <p><b>Check-out:</b> 12 Feb 2026</p>
+    <p class="total"><b>Total:</b> Rp 1.250.000</p>
+
+    <a href="/profile/history.html" class="umb-btn-primary">Lihat Riwayat Booking</a>
+    <a href="/home page/index.html" class="umb-btn-secondary">Kembali ke Beranda</a>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.querySelector('.air-navbar')
+  .classList.toggle('scrolled',window.scrollY>20);
+});
+
+function selectPayment(el){
+  document.querySelectorAll('.pay-method').forEach(p=>{
+    p.classList.remove('active');
+    p.querySelector('input').checked=false;
+  });
+  el.classList.add('active');
+  el.querySelector('input').checked=true;
+}
+
+function showSuccess(){
+  document.getElementById('successPopup').style.display='flex';
+}
+</script>
+
+</body>
+</html>

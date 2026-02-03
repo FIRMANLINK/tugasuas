@@ -1,0 +1,399 @@
+:root {
+  --blue: #4da3ff;
+  --blue-soft: #eaf4ff;
+  --white: #ffffff;
+  --text: #0f172a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  
+  background: linear-gradient(#f8fbff, #ffffff);
+}
+
+/* ====================== NAVBAR ========================= */
+.air-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.4s ease;
+}
+
+.air-navbar.scrolled {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.nav-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* MENU */
+.nav-menu {
+  position: relative;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  padding: 4px 0;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--blue);
+}
+
+/* INDICATOR */
+.nav-indicator {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--blue);
+  border-radius: 99px;
+  transition: all 0.35s ease;
+}
+
+/* AUTH */
+.nav-auth {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-login {
+  background: transparent;
+  border: 1.5px solid var(--blue);
+  color: var(--blue);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-register {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* HAMBURGER */
+.nav-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: white;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: none;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-auth {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-indicator {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.airblue-promo-v2{
+  background:#f6f9ff;
+  padding:70px 0;
+  margin: 50px auto;
+}
+
+/* container custom */
+.airblue-promo-container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
+  text-align:center;
+}
+
+/* filter */
+.airblue-promo-filter{
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  margin-bottom:18px;
+}
+.airblue-promo-filter button{
+  background:none;
+  border:none;
+  font-weight:600;
+  color:#6b7280;
+  cursor:pointer;
+}
+.airblue-promo-filter .active{
+  color:#0d6efd;
+  border-bottom:2px solid #0d6efd;
+}
+
+/* title */
+.airblue-promo-title{
+  font-size:28px;
+  font-weight:700;
+}
+.airblue-promo-desc{
+  color:#6b7280;
+  margin-bottom:30px;
+}
+
+/* banner */
+.airblue-promo-banner{
+  background:linear-gradient(135deg,#0d6efd,#4da3ff);
+  border-radius:18px;
+  padding:32px;
+  color:#fff;
+  margin-bottom:45px;
+  text-align:left;
+}
+.airblue-promo-banner h3{
+  font-weight:700;
+}
+.airblue-promo-cta{
+  display:inline-block;
+  margin-top:12px;
+  background:#fff;
+  color:#0d6efd;
+  padding:8px 18px;
+  border-radius:8px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* grid */
+.airblue-promo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:28px;
+  justify-items:center;
+}
+
+/* card */
+.airblue-promo-card{
+  width:100%;
+  max-width:360px;
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  text-decoration:none;
+  color:#111;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.25s ease;
+  text-align:left;
+}
+.airblue-promo-card:hover{
+  transform:translateY(-8px);
+}
+
+/* image */
+.airblue-promo-img{
+  height:190px;
+}
+.airblue-promo-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* body */
+.airblue-promo-body{
+  padding:18px;
+}
+.airblue-promo-body h4{
+  font-size:15px;
+  font-weight:700;
+}
+.airblue-promo-highlight{
+  color:#0d6efd;
+  margin:6px 0;
+}
+.airblue-promo-note{
+  font-size:13px;
+  color:#6b7280;
+}
+
+/* meta */
+.airblue-promo-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#6b7280;
+  margin:14px 0;
+}
+
+/* button */
+.airblue-promo-btn{
+  text-align:center;
+  background:#eef4ff;
+  color:#0d6efd;
+  padding:9px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+
+/* ================= FOOTER ================= */
+.umb-footer{
+  background: #0b1f44;
+  color: #c7d2fe;
+  padding: 60px 60px;
+}
+
+.umb-footer-grid{
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* BRAND */
+.umb-footer-logo{
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.umb-footer-desc{
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c7d2fe;
+}
+
+/* COLUMN */
+.umb-footer-col h6{
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.umb-footer-col ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.umb-footer-col ul li{
+  margin-bottom: 10px;
+}
+
+.umb-footer-col ul li a{
+  color: #c7d2fe;
+  font-size: 13px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.umb-footer-col ul li a:hover{
+  color: #ffffff;
+}
+
+/* BOTTOM */
+.umb-footer-bottom{
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.umb-footer-bottom p{
+  font-size: 13px;
+  color: #c7d2fe;
+}
+
+/* SOCIAL */
+.umb-footer-social{
+  display: flex;
+  gap: 16px;
+}
+
+.umb-footer-social a{
+  font-size: 13px;
+  color: #c7d2fe;
+  text-decoration: none;
+}
+
+.umb-footer-social a:hover{
+  color: #ffffff;
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+  .umb-footer-grid{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 576px){
+  .umb-footer-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .umb-footer-bottom{
+    flex-direction: column;
+    text-align: center;
+  }
+}
